@@ -60,6 +60,7 @@ app.UseResponseCompression();
 var contentTypeProvider = new FileExtensionContentTypeProvider();
 contentTypeProvider.Mappings[".pmtiles"] = "application/vnd.pmtiles";
 contentTypeProvider.Mappings[".pbf"] = "application/x-protobuf";
+contentTypeProvider.Mappings[".mjs"] = "application/javascript";
 
 app.UseDefaultFiles();
 
@@ -112,7 +113,8 @@ app.MapFallback(context =>
     var path = context.Request.Path.Value ?? string.Empty;
     if (path.StartsWith("/api/", StringComparison.OrdinalIgnoreCase) ||
         path.StartsWith("/tiles/", StringComparison.OrdinalIgnoreCase) ||
-        path.StartsWith("/fonts/", StringComparison.OrdinalIgnoreCase))
+        path.StartsWith("/fonts/", StringComparison.OrdinalIgnoreCase) ||
+        path.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
     {
         context.Response.StatusCode = StatusCodes.Status404NotFound;
         return Task.CompletedTask;
