@@ -1,0 +1,55 @@
+# =========================
+# .NET / C# (backend)
+# =========================
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+queues/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+backend/wwwroot/
+
+# =========================
+# Node / Vite / React (frontend)
+# =========================
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+.env
+.env.*
+!.env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Database dumps & local data
+# =========================
+*.dump
+*.backup
+*.sql
+!schema.sql
+!init.sql
+
+# =========================
+# IDE & OS
+# =========================
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+*.log

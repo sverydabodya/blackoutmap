@@ -1,0 +1,13 @@
+@BlackoutMap_HostAddress = http://localhost:5165
+
+GET {{BlackoutMap_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+GET {{BlackoutMap_HostAddress}}/api/schedule
+
+###
+GET {{BlackoutMap_HostAddress}}/api/schedule?queue=1.1
+
+###
+POST {{BlackoutMap_HostAddress}}/seed/

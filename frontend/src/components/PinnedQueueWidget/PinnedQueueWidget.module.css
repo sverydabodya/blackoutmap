@@ -1,0 +1,134 @@
+.widget {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--panel-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--panel-shadow);
+  max-width: 100%;
+}
+
+.widgetFocused {
+  border-color: var(--accent-info);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.focusBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  min-width: 0;
+}
+
+.indicator {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdownBadge {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.countdownOn {
+  background: rgba(34, 197, 94, 0.16);
+  color: var(--status-on);
+}
+
+.countdownOff {
+  background: rgba(239, 68, 68, 0.18);
+  color: var(--status-off);
+}
+
+.unpinBtn {
+  margin-left: 2px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  border: none;
+  background: var(--chip-bg);
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.unpinBtn:hover {
+  background: var(--chip-hover);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+@media (max-width: 639px) {
+  .widget {
+    width: 100%;
+    padding: 8px 12px;
+  }
+
+  .title {
+    font-size: 12.5px;
+  }
+
+  .subtitle {
+    font-size: 11.5px;
+  }
+
+  .countdownBadge {
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+}

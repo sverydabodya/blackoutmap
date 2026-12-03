@@ -1,0 +1,182 @@
+.legend {
+  pointer-events: auto;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--panel-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--panel-shadow);
+  min-width: 228px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.desktopTitle {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.mobileToggleBtn {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  flex: 1;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.chevron {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pinActionBtn {
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--divider-color);
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pinActionBtn:hover {
+  background: var(--chip-bg);
+}
+
+.pinActionActive {
+  background: var(--pin-bg);
+}
+
+.resetBtn {
+  background: none;
+  border: none;
+  color: var(--accent-info);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resetBtn:hover {
+  text-decoration: underline;
+}
+
+.body {
+  margin-top: 10px;
+}
+
+.statusRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.statusItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--chip-bg);
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.chip:hover {
+  background: var(--chip-hover);
+}
+
+.chipActive {
+  border-color: currentColor;
+  background: var(--chip-active-bg);
+  transform: scale(1.03);
+}
+
+.chipDimmed {
+  opacity: 0.45;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.starMark {
+  margin-left: auto;
+  font-size: 11px;
+  color: #eab308;
+}
+
+@media (max-width: 639px) {
+  .legend {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+
+  .desktopTitle {
+    display: none;
+  }
+
+  .mobileToggleBtn {
+    display: flex;
+  }
+
+  .body {
+    display: none;
+  }
+
+  .bodyOpen {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

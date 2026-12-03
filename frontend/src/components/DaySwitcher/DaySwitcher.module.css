@@ -1,0 +1,38 @@
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.button {
+  border-radius: 8px;
+  border: 1px solid var(--divider-color);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.button:hover {
+  background: var(--chip-bg);
+}
+
+.sm {
+  padding: 4px 10px;
+}
+
+.md {
+  padding: 6px 12px;
+}
+
+.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.active:hover {
+  background: var(--accent-primary);
+}

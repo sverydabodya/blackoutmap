@@ -1,0 +1,337 @@
+.container {
+  pointer-events: auto;
+  width: min(580px, 100%);
+  min-width: 0;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--panel-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--panel-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.timeDisplay {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.timeValue {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.liveBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--status-on);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.previewBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--accent-info);
+  white-space: nowrap;
+}
+
+.queueTag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scopeGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--divider-color);
+  background: var(--chip-bg);
+}
+
+.scopeBtn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.scopeBtn:hover {
+  background: var(--chip-hover);
+}
+
+.scopeBtnActive {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.scopeBtnActive:hover {
+  background: var(--accent-primary);
+}
+
+.nowBtn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--chip-bg);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.nowBtn:hover {
+  background: var(--chip-hover);
+}
+
+.trackWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  touch-action: none;
+}
+
+.trackBase {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.trackFocus {
+  background: rgba(34, 197, 94, 0.85);
+}
+
+.outageSegment {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--status-off);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.outageSegmentActive {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+  filter: brightness(1.1);
+}
+
+.nowNeedle {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  transform: translateX(-50%);
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(15, 23, 42, 0.8);
+  z-index: 2;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 3;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--accent-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+  transition: transform 0.12s ease;
+}
+
+.slider:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+  cursor: grabbing;
+}
+
+.slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--accent-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+}
+
+.slotsStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.slotPill {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.14);
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.slotPill:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.slotPillActive {
+  background: rgba(239, 68, 68, 0.35);
+  border-color: var(--status-off);
+}
+
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--panel-border);
+    gap: 6px;
+  }
+
+  .topRow {
+    gap: 6px;
+  }
+
+  .timeValue {
+    font-size: 15px;
+  }
+
+  .controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .scopeBtn {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  .nowBtn {
+    min-height: 30px;
+    padding: 4px 10px;
+    margin-left: auto;
+  }
+
+  .trackWrapper {
+    height: 30px;
+  }
+
+  .trackBase {
+    height: 12px;
+  }
+
+  .slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  .slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  .slotsStrip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
+  }
+
+  .slotsStrip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slotPill {
+    min-height: 28px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    flex-shrink: 0;
+  }
+
+  .ticks {
+    font-size: 10px;
+  }
+}

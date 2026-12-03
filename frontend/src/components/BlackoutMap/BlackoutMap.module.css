@@ -1,0 +1,266 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-x pan-y;
+}
+
+.locateBtn {
+  position: absolute;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: 52px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  color: var(--text-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--panel-shadow);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+          transform 0.14s ease,
+          border-color 0.14s ease,
+          background-color 0.14s ease;
+}
+
+.locateBtn:hover:not(:disabled) {
+  border-color: var(--accent-info);
+  transform: translateY(-1px);
+}
+
+.locateBtn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.locateBtn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.locateBtnBusy {
+  cursor: wait;
+  opacity: 0.85;
+}
+
+.locationError {
+  position: absolute;
+  right: 16px;
+  bottom: 162px;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 300px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: var(--panel-bg-solid);
+  color: var(--text-primary);
+  box-shadow: var(--panel-shadow);
+  font-size: 12px;
+}
+
+.errorCloseBtn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  font-size: 14px;
+  min-width: 28px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.errorCloseBtn:hover {
+  opacity: 1;
+}
+
+.popupBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 16px;
+}
+
+.addressLabel {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+  word-break: break-word;
+}
+
+.popupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.popupTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.queueTitle {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pinBtn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--divider-color);
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.pinBtn:hover {
+  background: var(--chip-bg);
+}
+
+.pinBtnActive {
+  background: var(--pin-bg);
+}
+
+.statusLine {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.slotsSection {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--divider-color);
+  font-size: 12px;
+}
+
+.slotsTitle {
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.slotsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.slotTag {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--chip-bg);
+  font-weight: 500;
+}
+
+.slotTagCurrent {
+  background: rgba(239, 68, 68, 0.25);
+  font-weight: 700;
+}
+
+.userMarker {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.userPulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.35);
+  animation: pulseRing 2s infinite ease-out;
+  pointer-events: none;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Збільшуємо сенсорні зони стандартних кнопок зуму та закриття попапу на мобільних */
+@media (max-width: 768px) {
+  .wrapper :global(.maplibregl-ctrl-bottom-right) {
+    bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+    right: 10px;
+  }
+
+  .wrapper :global(.maplibregl-ctrl-group button) {
+    width: 40px;
+    height: 40px;
+  }
+
+  .wrapper :global(.maplibregl-popup-close-button) {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    line-height: 32px;
+  }
+
+  .locateBtn {
+    width: 40px;
+    height: 40px;
+    right: 10px;
+    bottom: calc(242px + env(safe-area-inset-bottom, 0px));
+    padding: 0;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  .locateLabel {
+    display: none;
+  }
+
+  .locationError {
+    right: 10px;
+    left: 10px;
+    bottom: calc(292px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+  }
+}

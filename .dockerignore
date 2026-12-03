@@ -1,0 +1,11 @@
+**/node_modules
+**/bin
+**/obj
+**/publish
+backend/wwwroot
+backend/queues
+.git
+.vs
+.idea
+*.dump
+*.backup
